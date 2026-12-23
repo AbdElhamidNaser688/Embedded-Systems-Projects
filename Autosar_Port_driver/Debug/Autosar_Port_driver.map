@@ -1,0 +1,277 @@
+******************************************************************************
+                  TI ARM Linker PC v20.2.7                     
+******************************************************************************
+>> Linked Sat Feb  8 22:27:05 2025
+
+OUTPUT FILE NAME:   <Autosar_Port_driver.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00003d91
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00040000  00003e46  0003c1ba  R  X
+  SRAM                  20000000   00008000  00000216  00007dea  RW X
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00003e48   00003e48    r-x
+  00000000    00000000    0000026c   0000026c    r-- .intvecs
+  0000026c    0000026c    00002424   00002424    r-- .const
+  00002690    00002690    00001796   00001796    r-x .text
+  00003e28    00003e28    00000020   00000020    r-- .cinit
+20000000    20000000    00000216   00000000    rw-
+  20000000    20000000    00000200   00000000    rw- .stack
+  20000200    20000200    00000016   00000000    rw- .data
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    0000026c     
+                  00000000    0000026c     tm4c123gh6pm_startup_ccs.obj (.intvecs)
+
+.const     0    0000026c    00002424     
+                  0000026c    00002420     Port_PBcfg.obj (.const:Port_Configurations)
+                  0000268c    00000004     Dio_PBcfg.obj (.const:Dio_Configuration)
+
+.text      0    00002690    00001796     
+                  00002690    0000106e     Port.obj (.text)
+                  000036fe    00000002     --HOLE-- [fill = 0]
+                  00003700    0000030c     Dio.obj (.text)
+                  00003a0c    000000a8     Os.obj (.text)
+                  00003ab4    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
+                  00003b50    0000007c     Button.obj (.text)
+                  00003bcc    0000007c     Gpt.obj (.text)
+                  00003c48    00000068     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  00003cb0    0000005c     App.obj (.text)
+                  00003d0c    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  00003d50    0000003e     Led.obj (.text)
+                  00003d8e    00000002     --HOLE-- [fill = 0]
+                  00003d90    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  00003dc4    00000020     Mcu.obj (.text)
+                  00003de4    00000016     Det.obj (.text)
+                  00003dfa    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  00003e08    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
+                  00003e14    0000000a     main.obj (.text)
+                  00003e1e    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  00003e22    00000004                                   : exit.c.obj (.text:abort:abort)
+
+.cinit     0    00003e28    00000020     
+                  00003e28    0000000e     (.cinit..data.load) [load image, compression = lzss]
+                  00003e36    00000002     --HOLE-- [fill = 0]
+                  00003e38    00000008     (__TI_handler_table)
+                  00003e40    00000008     (__TI_cinit_table)
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.data      0    20000200    00000016     UNINITIALIZED
+                  20000200    00000005     Dio.obj (.data)
+                  20000205    00000003     Button.obj (.data)
+                  20000208    00000005     Port.obj (.data)
+                  2000020d    00000002     App.obj (.data)
+                  2000020f    00000001     --HOLE--
+                  20000210    00000004     Gpt.obj (.data)
+                  20000214    00000002     Os.obj (.data)
+
+.stack     0    20000000    00000200     UNINITIALIZED
+                  20000000    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
+                  20000004    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20000000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code   ro data   rw data
+       ------                         ----   -------   -------
+    .\
+       Port_PBcfg.obj                 0      9248      0      
+       Port.obj                       4206   0         5      
+       Dio.obj                        780    0         5      
+       tm4c123gh6pm_startup_ccs.obj   12     620       0      
+       Os.obj                         168    0         2      
+       Gpt.obj                        124    0         4      
+       Button.obj                     124    0         3      
+       App.obj                        92     0         2      
+       Led.obj                        62     0         0      
+       Mcu.obj                        32     0         0      
+       Det.obj                        22     0         0      
+       main.obj                       10     0         0      
+       Dio_PBcfg.obj                  0      4         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         5632   9872      21     
+                                                              
+    C:\ti\ccs1281\ccs\tools\compiler\ti-cgt-arm_20.2.7.LTS\lib\rtsv7M4_T_le_v4SPD16_eabi.lib
+       memcpy_t2.asm.obj              156    0         0      
+       copy_decompress_lzss.c.obj     104    0         0      
+       autoinit.c.obj                 68     0         0      
+       boot_cortex_m.c.obj            52     0         0      
+       copy_decompress_none.c.obj     14     0         0      
+       exit.c.obj                     4      0         0      
+       pre_init.c.obj                 4      0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         402    0         0      
+                                                              
+       Stack:                         0      0         512    
+       Linker Generated:              0      30        0      
+    +--+------------------------------+------+---------+---------+
+       Grand Total:                   6034   9902      533    
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 00003e40 records: 1, size/record: 8, table size: 8
+	.data: load addr=00003e28, load size=0000000e bytes, run addr=20000200, run size=00000016 bytes, compression=lzss
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 00003e38 records: 2, size/record: 4, table size: 8
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+00003cd5  App_Task                      
+00003b51  Button_GetState               
+00003b57  Button_RefreshState           
+00003cc5  Button_Task                   
+00003e23  C$$EXIT                       
+00003de5  Det_ReportError               
+0000268c  Dio_Configuration             
+000038df  Dio_FlipChannel               
+00003701  Dio_Init                      
+00003805  Dio_ReadChannel               
+00003725  Dio_WriteChannel              
+00003cb1  Init_Task                     
+00003d69  Led_RefreshOutput             
+00003d5d  Led_SetOff                    
+00003d51  Led_SetOn                     
+00003ccd  Led_Task                      
+00003d81  Led_Toggle                    
+00003dc5  Mcu_Init                      
+00003a27  Os_NewTimerTick               
+00003a37  Os_Scheduler                  
+00003a0d  Os_start                      
+0000026c  Port_Configurations           
+000031bb  Port_GetVersionInfo           
+00002691  Port_Init                     
+000030c7  Port_SetPinDirection          
+000031e9  Port_SetPinMode               
+00003e09  ResetISR                      
+00003bcd  SysTick_Handler               
+00003c25  SysTick_SetCallBack           
+00003bdd  SysTick_Start                 
+00003c1d  SysTick_Stop                  
+20000200  __STACK_END                   
+00000200  __STACK_SIZE                  
+20000200  __STACK_TOP                   
+00003e40  __TI_CINIT_Base               
+00003e48  __TI_CINIT_Limit              
+00003e38  __TI_Handler_Table_Base       
+00003e40  __TI_Handler_Table_Limit      
+00003d0d  __TI_auto_init_nobinit_nopinit
+00003c49  __TI_decompress_lzss          
+00003dfb  __TI_decompress_none          
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+00000000  __TI_static_base__            
+00003ab5  __aeabi_memcpy                
+00003ab5  __aeabi_memcpy4               
+00003ab5  __aeabi_memcpy8               
+ffffffff  __binit__                     
+ffffffff  __c_args__                    
+UNDEFED   __mpu_init                    
+20000000  __stack                       
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_cnts        
+00003d91  _c_int00_noargs               
+UNDEFED   _system_post_cinit            
+00003e1f  _system_pre_init              
+00003e23  abort                         
+ffffffff  binit                         
+00000000  g_pfnVectors                  
+00003e15  main                          
+00003ab5  memcpy                        
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00000000  __TI_static_base__            
+00000000  g_pfnVectors                  
+00000200  __STACK_SIZE                  
+0000026c  Port_Configurations           
+0000268c  Dio_Configuration             
+00002691  Port_Init                     
+000030c7  Port_SetPinDirection          
+000031bb  Port_GetVersionInfo           
+000031e9  Port_SetPinMode               
+00003701  Dio_Init                      
+00003725  Dio_WriteChannel              
+00003805  Dio_ReadChannel               
+000038df  Dio_FlipChannel               
+00003a0d  Os_start                      
+00003a27  Os_NewTimerTick               
+00003a37  Os_Scheduler                  
+00003ab5  __aeabi_memcpy                
+00003ab5  __aeabi_memcpy4               
+00003ab5  __aeabi_memcpy8               
+00003ab5  memcpy                        
+00003b51  Button_GetState               
+00003b57  Button_RefreshState           
+00003bcd  SysTick_Handler               
+00003bdd  SysTick_Start                 
+00003c1d  SysTick_Stop                  
+00003c25  SysTick_SetCallBack           
+00003c49  __TI_decompress_lzss          
+00003cb1  Init_Task                     
+00003cc5  Button_Task                   
+00003ccd  Led_Task                      
+00003cd5  App_Task                      
+00003d0d  __TI_auto_init_nobinit_nopinit
+00003d51  Led_SetOn                     
+00003d5d  Led_SetOff                    
+00003d69  Led_RefreshOutput             
+00003d81  Led_Toggle                    
+00003d91  _c_int00_noargs               
+00003dc5  Mcu_Init                      
+00003de5  Det_ReportError               
+00003dfb  __TI_decompress_none          
+00003e09  ResetISR                      
+00003e15  main                          
+00003e1f  _system_pre_init              
+00003e23  C$$EXIT                       
+00003e23  abort                         
+00003e38  __TI_Handler_Table_Base       
+00003e40  __TI_CINIT_Base               
+00003e40  __TI_Handler_Table_Limit      
+00003e48  __TI_CINIT_Limit              
+20000000  __stack                       
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_cnts        
+20000200  __STACK_END                   
+20000200  __STACK_TOP                   
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  __c_args__                    
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _system_post_cinit            
+
+[62 symbols]

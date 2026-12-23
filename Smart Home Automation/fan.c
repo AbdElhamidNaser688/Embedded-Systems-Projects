@@ -1,0 +1,50 @@
+/*
+ * fan.c
+ *
+ *  Created on: Oct 6, 2024
+ *      Author: Hamed
+ */
+#include "fan.h"
+#include "gpio.h"
+
+void DcMotor_Init(void)
+{
+	GPIO_setupPinDirection(H_BRIDGE_INPUT_1_PORT_ID,H_BRIDGE_INPUT_1_PIN_ID,PIN_OUTPUT);
+	GPIO_setupPinDirection(H_BRIDGE_INPUT_2_PORT_ID,H_BRIDGE_INPUT_2_PIN_ID,PIN_OUTPUT);
+	GPIO_setupPinDirection(H_BRIDGE_ENABLE_PORT_ID,H_BRIDGE_ENABLE_PIN_ID,PIN_OUTPUT);
+
+	GPIO_writePin(H_BRIDGE_INPUT_1_PORT_ID,H_BRIDGE_INPUT_1_PIN_ID,LOGIC_LOW);
+	GPIO_writePin(H_BRIDGE_INPUT_2_PORT_ID,H_BRIDGE_INPUT_2_PIN_ID,LOGIC_LOW);
+	GPIO_writePin(H_BRIDGE_ENABLE_PORT_ID,H_BRIDGE_ENABLE_PIN_ID,LOGIC_LOW);
+
+
+}
+
+
+
+void DcMotor_Rotate(DcMotor_State state, uint8 speed)
+{
+	switch(state)
+	{
+	case CW:
+		GPIO_writePin(H_BRIDGE_INPUT_1_PORT_ID,H_BRIDGE_INPUT_1_PIN_ID,LOGIC_HIGH);
+		GPIO_writePin(H_BRIDGE_INPUT_2_PORT_ID,H_BRIDGE_INPUT_2_PIN_ID,LOGIC_LOW);
+		break;
+	case ACW:
+		GPIO_writePin(H_BRIDGE_INPUT_1_PORT_ID,H_BRIDGE_INPUT_1_PIN_ID,LOGIC_LOW);
+		GPIO_writePin(H_BRIDGE_INPUT_2_PORT_ID,H_BRIDGE_INPUT_2_PIN_ID,LOGIC_HIGH);
+		break;
+	case STOP:
+		GPIO_writePin(H_BRIDGE_INPUT_1_PORT_ID,H_BRIDGE_INPUT_1_PIN_ID,LOGIC_LOW);
+		GPIO_writePin(H_BRIDGE_INPUT_2_PORT_ID,H_BRIDGE_INPUT_2_PIN_ID,LOGIC_LOW);
+		break;
+	}
+}
+
+
+
+
+
+
+
+
